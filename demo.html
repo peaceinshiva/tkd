@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Demo Class | TKD DOMINANT CLUB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { red: { 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-gray-900 font-sans selection:bg-red-600 selection:text-white">
+
+    <div class="bg-red-600 text-white overflow-hidden py-2 text-[11px] sm:text-xs font-bold tracking-widest uppercase shadow-md">
+        <div class="whitespace-nowrap flex space-x-8 justify-around">
+            <span>🥋 RESERVE YOUR DEMO SESSION TODAY</span>
+            <span>⚡ UPI PAYMENT SCREENSHOT VERIFICATION</span>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <img src="logo.jpeg" alt="TKD Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border-2 border-red-600/70 shadow-md">
+                <div>
+                    <span class="font-heading font-black text-base sm:text-lg tracking-wider text-slate-900 block">TKD DOMINANT</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-widest text-red-600 uppercase block font-extrabold">CLUB · BENGALURU</span>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-700">
+                <a href="index.html" class="hover:text-red-600 transition-colors">Home</a>
+                <a href="notices.html" class="hover:text-red-600 transition-colors">Notices</a>
+                <a href="programs.html" class="hover:text-red-600 transition-colors">Programs</a>
+                <a href="gallery.html" class="hover:text-red-600 transition-colors">Gallery</a>
+                <a href="achievements.html" class="hover:text-red-600 transition-colors">Achievements</a>
+                <a href="coaches.html" class="hover:text-red-600 transition-colors">Coaches</a>
+                <a href="branches.html" class="hover:text-red-600 transition-colors">Branches</a>
+            </nav>
+            <div class="hidden sm:flex items-center space-x-3">
+                <a href="demo.html" id="hdrDemoBtn" class="px-5 py-2.5 rounded-full bg-red-600 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-red-600/30">
+                    Book Demo Slot 🥋
+                </a>
+            </div>
+            <button id="menu-btn" class="lg:hidden text-slate-800 hover:text-red-600 focus:outline-none p-2 text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-3 text-center shadow-xl">
+            <a href="index.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Home</a>
+            <a href="notices.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Notice Board &amp; Events</a>
+            <a href="programs.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Programs &amp; Timings</a>
+            <a href="gallery.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Photo Gallery</a>
+            <a href="achievements.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Hall of Fame</a>
+            <a href="coaches.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Coaches &amp; Instructors</a>
+            <a href="branches.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Branches &amp; Contact</a>
+            <a href="demo.html" class="block text-center w-full py-3.5 rounded-full bg-red-600 text-white font-black text-sm">Book Demo Class 🥋</a>
+        </div>
+    </header>
+
+    <section class="py-12 sm:py-20 bg-slate-50 min-h-[80vh] flex items-center">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div id="demoFormView">
+                    <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-6">
+                        <div class="flex items-center space-x-3">
+                            <img src="logo.jpeg" alt="Logo" class="w-12 h-12 rounded-2xl object-cover border-2 border-red-600">
+                            <div>
+                                <span class="text-red-600 font-extrabold text-xs tracking-widest uppercase block">BOOK DEMO CLASS</span>
+                                <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900">Reserve Your Slot 🥋</h1>
+                            </div>
+                        </div>
+                        <span id="demoFeeBadge" class="px-4 py-2 rounded-full bg-red-600 text-white font-black text-sm shadow-md">
+                            Fee: ₹1
+                        </span>
+                    </div>
+
+                    <form id="demoBookingForm" onsubmit="handleDemoBooking(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Full Name *</label>
+                            <input type="text" id="demoName" required placeholder="Enter student full name" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Phone Number *</label>
+                                <input type="tel" id="demoPhone" required pattern="[0-9]{10}" placeholder="10 Digit Number" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Email Address *</label>
+                                <input type="email" id="demoEmail" required placeholder="name@domain.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Age Group *</label>
+                                <select id="demoAgeGroup" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                                    <option value="Kids (4-12 Yrs)">Kids (4 - 12 Yrs)</option>
+                                    <option value="Teens (13-17 Yrs)">Teens (13 - 17 Yrs)</option>
+                                    <option value="Adults (18+ Yrs)">Adults (18+ Yrs)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Branch *</label>
+                                <select id="demoBranch" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                                    <option value="Mahadevapura">Mahadevapura</option>
+                                    <option value="Kaggadasapura">Kaggadasapura</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Time Slot *</label>
+                                <select id="demoTimeSlot" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                                    <option value="Morning (7:00 AM - 8:30 AM)">Morning (7:00 - 8:30 AM)</option>
+                                    <option value="Evening (5:00 PM - 6:30 PM)">Evening (5:00 - 6:30 PM)</option>
+                                    <option value="Weekend (9:00 AM - 11:00 AM)">Weekend (9:00 - 11:00 AM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">Preferred Date *</label>
+                                <input type="date" id="demoDate" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- UPI Instructions -->
+                        <div class="p-4.5 rounded-xl bg-red-50 border-2 border-red-200 text-left text-xs space-y-2">
+                            <span id="upiInstructionTitle" class="text-red-700 font-extrabold uppercase block tracking-wider">⚠️ STEP 1: FIRST PAY DEMO FEE VIA UPI</span>
+                            <p class="text-slate-800 font-bold">First make the payment via Google Pay, PhonePe, Paytm, or BHIM to:</p>
+                            <div class="p-2.5 rounded-lg bg-white border border-red-300 font-mono font-black text-red-600 text-base flex items-center justify-between shadow-sm">
+                                <span id="upiIdText">UPI ID: 7570095707@kotakbank</span>
+                            </div>
+                            <p class="text-red-600 font-extrabold">⚠️ IMPORTANT: First pay the demo fee above, take a screenshot of your payment, and attach it below!</p>
+                        </div>
+
+                        <!-- Payment Screenshot Picker -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">STEP 2: ATTACH PAYMENT SCREENSHOT *</label>
+                            <input type="file" id="demoScreenshot" accept="image/*" required onchange="previewScreenshot(event)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-red-600 text-xs file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-600 file:text-white hover:file:bg-red-500">
+                            <div id="screenshotPreviewContainer" class="hidden mt-3 p-2 bg-slate-100 rounded-xl border border-slate-200 text-center">
+                                <img id="screenshotPreview" src="" alt="Screenshot Preview" class="max-h-48 rounded-lg mx-auto object-contain">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="payDemoBtn" class="w-full py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-base tracking-wide transition-all shadow-xl shadow-red-600/30 mt-4 flex items-center justify-center gap-2">
+                            <span>Submit Screenshot &amp; Book Demo Slot ⚡</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Receipt View -->
+                <div id="demoReceiptView" class="hidden text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 border border-amber-300 mx-auto flex items-center justify-center text-3xl mb-2">
+                        ⏳
+                    </div>
+                    <h2 class="font-heading font-black text-2xl sm:text-3xl text-slate-900">Demo Class Booking Submitted! 🎉</h2>
+                    <p class="text-xs text-slate-500">Your payment screenshot has been uploaded for Admin verification.</p>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-2 font-mono text-slate-900">
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Booking ID:</span>
+                            <span id="recBookingId" class="text-red-600 font-bold"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Student Name:</span>
+                            <span id="recName" class="text-slate-900 font-bold"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Phone / Email:</span>
+                            <span id="recContact" class="text-slate-900"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Date &amp; Slot:</span>
+                            <span id="recDateSlot" class="text-slate-900 font-bold"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Amount:</span>
+                            <span id="recAmount" class="text-slate-900 font-bold">₹1.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Payment Status:</span>
+                            <span id="recStatus" class="text-amber-600 font-extrabold">Pending Admin Verification</span>
+                        </div>
+                    </div>
+
+                    <a href="index.html" class="inline-block w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-md">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 py-12 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex items-center justify-center space-x-3">
+                <img src="logo.jpeg" alt="TKD Logo" class="w-10 h-10 rounded-full object-cover border border-red-500">
+                <span class="font-heading font-black text-lg text-white tracking-widest">TKD DOMINANT CLUB</span>
+            </div>
+            <p>© TKD Dominant Club · Bengaluru. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAiNhnYcY2tR2Tk34LyqKIm18Owe_iMjL0",
+            authDomain: "taekwonodo-dominant.firebaseapp.com",
+            projectId: "taekwonodo-dominant",
+            storageBucket: "taekwonodo-dominant.firebasestorage.app",
+            messagingSenderId: "253372544209",
+            appId: "1:253372544209:web:f1cd5f9e4821e1a31341f0"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        let currentDemoFee = 1;
+        let currentUpiId = "7570095707@kotakbank";
+
+        async function loadDemoConfig() {
+            try {
+                const doc = await db.collection("Settings").doc("DemoConfig").get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    if (data.demoFee !== undefined) currentDemoFee = Number(data.demoFee);
+                    if (data.upiId) currentUpiId = data.upiId;
+
+                    updateFeeUI();
+                }
+            } catch (e) {
+                console.log("Error loading DemoConfig:", e);
+            }
+        }
+
+        function updateFeeUI() {
+            const feeText = currentDemoFee === 0 ? "FREE Demo" : `Fee: ₹${currentDemoFee}`;
+            const amountText = currentDemoFee === 0 ? "FREE" : `₹${currentDemoFee}.00`;
+
+            const badge = document.getElementById('demoFeeBadge');
+            if (badge) badge.innerText = feeText;
+
+            const hdrBtn = document.getElementById('hdrDemoBtn');
+            if (hdrBtn) hdrBtn.innerText = currentDemoFee === 0 ? "Book FREE Demo 🥋" : `Book Demo @ ₹${currentDemoFee} 🥋`;
+
+            const upiTitle = document.getElementById('upiInstructionTitle');
+            if (upiTitle) upiTitle.innerText = currentDemoFee === 0 ? "FREE Demo Registration" : `UPI Payment Details (${feeText})`;
+
+            const upiText = document.getElementById('upiIdText');
+            if (upiText) upiText.innerText = `UPI ID: ${currentUpiId}`;
+
+            const recAmt = document.getElementById('recAmount');
+            if (recAmt) recAmt.innerText = amountText;
+        }
+
+        window.addEventListener('DOMContentLoaded', loadDemoConfig);
+
+        const dateInput = document.getElementById('demoDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            if (!dateInput.value) dateInput.value = today;
+        }
+
+        function previewScreenshot(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('screenshotPreview').src = e.target.result;
+                    document.getElementById('screenshotPreviewContainer').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function handleDemoBooking(event) {
+            event.preventDefault();
+
+            const payBtn = document.getElementById('payDemoBtn');
+            const name = document.getElementById('demoName').value.trim();
+            const phone = document.getElementById('demoPhone').value.trim();
+            const email = document.getElementById('demoEmail').value.trim();
+            const ageGroup = document.getElementById('demoAgeGroup').value;
+            const branch = document.getElementById('demoBranch').value;
+            const timeSlot = document.getElementById('demoTimeSlot').value;
+            const date = document.getElementById('demoDate').value;
+            const screenshotFile = document.getElementById('demoScreenshot').files[0];
+
+            if (!screenshotFile) {
+                alert("Please select your payment screenshot file first.");
+                return;
+            }
+
+            payBtn.disabled = true;
+            payBtn.innerHTML = "<span>Uploading Screenshot... ⏳</span>";
+
+            const bookingId = "DEMO_" + Date.now();
+
+            try {
+                // Upload screenshot to Firebase Storage
+                const storageRef = storage.ref(`demo_payments/${bookingId}.jpg`);
+                const snapshot = await storageRef.put(screenshotFile);
+                const downloadURL = await snapshot.ref.getDownloadURL();
+
+                const programLabel = currentDemoFee === 0 ? "FREE Demo Class" : `Demo Class (Fee: ₹${currentDemoFee})`;
+
+                // Save to Enquiries collection in Firestore
+                await db.collection("Enquiries").add({
+                    studentName: name,
+                    parentName: "Self",
+                    age: ageGroup,
+                    phone: phone,
+                    branch: branch,
+                    program: programLabel,
+                    batch: timeSlot,
+                    notes: `Demo Date: ${date} | Email: ${email}`,
+                    status: "Pending Verification",
+                    paymentScreenshotUrl: downloadURL,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Save to DemoBookings collection
+                await db.collection("DemoBookings").add({
+                    bookingId: bookingId,
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    ageGroup: ageGroup,
+                    timeSlot: timeSlot,
+                    preferredDate: date,
+                    branch: branch,
+                    amount: currentDemoFee,
+                    paymentStatus: "Pending Verification",
+                    paymentScreenshotUrl: downloadURL,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('recBookingId').innerText = bookingId;
+                document.getElementById('recName').innerText = name;
+                document.getElementById('recContact').innerText = phone + " / " + email;
+                document.getElementById('recDateSlot').innerText = date + " (" + timeSlot + ")";
+
+                document.getElementById('demoFormView').classList.add('hidden');
+                document.getElementById('demoReceiptView').classList.remove('hidden');
+
+                document.getElementById('demoBookingForm').reset();
+            } catch (err) {
+                console.error("Booking Error:", err);
+                alert("Failed to submit demo booking: " + err.message);
+                payBtn.disabled = false;
+                payBtn.innerHTML = "<span>Submit Screenshot &amp; Book Demo Slot ⚡</span>";
+            }
+        }
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+    </script>
+</body>
+</html>
