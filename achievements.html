@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hall of Fame & Achievements | TKD DOMINANT CLUB</title>
+    <title>Hall of Fame & Achievements | DOMINANT TAEKWONDO ACADEMY</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +36,8 @@
             <a href="index.html" class="flex items-center space-x-3 group">
                 <img src="logo.jpeg" alt="TKD Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border-2 border-red-600/70 shadow-md">
                 <div>
-                    <span class="font-heading font-black text-base sm:text-lg tracking-wider text-slate-900 block">TKD DOMINANT</span>
-                    <span class="text-[9px] sm:text-[10px] tracking-widest text-red-600 uppercase block font-extrabold">CLUB · BENGALURU</span>
+                    <span class="font-heading font-black text-base sm:text-lg tracking-wider text-slate-900 block">DOMINANT TAEKWONDO</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-widest text-red-600 uppercase block font-extrabold">ACADEMY · BENGALURU</span>
                 </div>
             </a>
             <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-700">
@@ -49,11 +49,6 @@
                 <a href="coaches.html" class="hover:text-red-600 transition-colors">Coaches</a>
                 <a href="branches.html" class="hover:text-red-600 transition-colors">Branches</a>
             </nav>
-            <div class="hidden sm:flex items-center space-x-3">
-                <a href="demo.html" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-red-600/30">
-                    Book Demo @ ₹99 🥋
-                </a>
-            </div>
             <button id="menu-btn" class="lg:hidden text-slate-800 hover:text-red-600 focus:outline-none p-2 text-2xl">
                 <i class="fa-solid fa-bars"></i>
             </button>
@@ -66,7 +61,6 @@
             <a href="achievements.html" class="block text-red-600 font-bold text-base py-1">Hall of Fame</a>
             <a href="coaches.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Coaches &amp; Instructors</a>
             <a href="branches.html" class="block text-slate-800 hover:text-red-600 font-bold text-base py-1">Branches &amp; Contact</a>
-            <a href="demo.html" class="block text-center w-full py-3.5 rounded-full bg-red-600 text-white font-black text-sm">Book Demo Class @ ₹99 🥋</a>
         </div>
     </header>
 
@@ -93,11 +87,26 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div class="flex items-center justify-center space-x-3">
                 <img src="logo.jpeg" alt="TKD Logo" class="w-10 h-10 rounded-full object-cover border border-red-500">
-                <span class="font-heading font-black text-lg text-white tracking-widest">TKD DOMINANT CLUB</span>
+                <span class="font-heading font-black text-lg text-white tracking-widest">DOMINANT TAEKWONDO ACADEMY</span>
             </div>
-            <p>© TKD Dominant Club · Bengaluru. All rights reserved.</p>
+            <p>© Dominant Taekwondo Academy · Bengaluru. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- FLOATING BOTTOM FIXED CONTROLS (THE ONLY BOOK DEMO BUTTON) -->
+    <div class="fixed bottom-4 left-0 right-0 z-50 pointer-events-none px-4 flex items-center justify-between max-w-7xl mx-auto">
+        <div class="w-12 h-12"></div>
+        <div class="pointer-events-auto">
+            <a href="demo.html" id="floatingDemoBtn" class="px-6 py-3.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm tracking-wide shadow-2xl shadow-red-600/60 border-2 border-white flex items-center gap-2 transform hover:scale-105 transition-all">
+                <span>Book Demo Slot 🥋</span>
+            </a>
+        </div>
+        <div class="pointer-events-auto">
+            <a href="https://wa.me/919740641645?text=Hello%20Dominant%20Taekwondo%20Academy,%20I%20want%20to%20know%20more%20about%20classes!" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-2xl shadow-emerald-500/60 border-2 border-white transform hover:scale-110 transition-all" title="Chat on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
 
     <script>
         const firebaseConfig = {
