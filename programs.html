@@ -24,13 +24,6 @@
 </head>
 <body class="bg-slate-50 text-gray-900 font-sans selection:bg-red-600 selection:text-white">
 
-    <div class="bg-red-600 text-white overflow-hidden py-2 text-[11px] sm:text-xs font-bold tracking-widest uppercase shadow-md">
-        <div class="whitespace-nowrap flex space-x-8 justify-around">
-            <span>🥋 TRAINING PROGRAMS &amp; CLASS TIMETABLE</span>
-            <span>⚡ MAHADEVAPURA &amp; KAGGADASAPURA BRANCHES</span>
-        </div>
-    </div>
-
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-3 group">
@@ -178,6 +171,16 @@
         if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
+
+        db.collection("Settings").doc("DemoConfig").get().then(doc => {
+            if (doc.exists && doc.data().demoFee !== undefined) {
+                const fee = Number(doc.data().demoFee);
+                const btn = document.getElementById('floatingDemoBtn');
+                if (btn) {
+                    btn.innerHTML = fee === 0 ? `<span>Book FREE Demo 🥋</span>` : `<span>Book Demo @ ₹${fee} 🥋</span>`;
+                }
+            }
+        });
     </script>
 </body>
 </html>
