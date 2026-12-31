@@ -257,7 +257,56 @@
             if (recAmt) recAmt.innerText = amountText;
         }
 
-        window.addEventListener('DOMContentLoaded', loadDemoConfig);
+        async function loadDynamicBranchesAndBatches() {
+            try {
+                const branchSelect = document.getElementById('branch') || document.getElementById('demoBranch');
+                if (!branchSelect) return;
+
+                const branchSnapshot = await db.collection("Branches").get();
+                if (branchSnapshot && !branchSnapshot.empty) {
+                    let branchHtml = '';
+                    branchSnapshot.forEach(doc => {
+                        const bName = doc.data().branchName;
+                        if (bName) branchHtml += `<option value="${bName}">${bName}</option>`;
+                    });
+                    if (branchHtml) branchSelect.innerHTML = branchHtml;
+                }
+
+                branchSelect.addEventListener('change', () => filterBatchesByBranch(branchSelect.value));
+                filterBatchesByBranch(branchSelect.value);
+
+            } catch (e) {
+                console.log("Error loading branches/batches:", e);
+            }
+        }
+
+        async function filterBatchesByBranch(selectedBranch) {
+            try {
+                const batchSelect = document.getElementById('batch') || document.getElementById('demoTimeSlot');
+                if (!batchSelect) return;
+
+                const batchSnapshot = await db.collection("Batches").get();
+                if (batchSnapshot && !batchSnapshot.empty) {
+                    let batchHtml = '';
+                    batchSnapshot.forEach(doc => {
+                        const data = doc.data();
+                        const bBranch = data.branch;
+                        if (!bBranch || bBranch === 'All Branches' || bBranch === selectedBranch) {
+                            const label = `${data.batchName || 'Batch'} (${data.timeSlot || 'Flexible'})`;
+                            batchHtml += `<option value="${label}">${label}</option>`;
+                        }
+                    });
+                    if (batchHtml) batchSelect.innerHTML = batchHtml;
+                }
+            } catch (e) {
+                console.log("Error filtering batches:", e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDemoConfig();
+            loadDynamicBranchesAndBatches();
+        });
 
         const dateInput = document.getElementById('demoDate');
         if (dateInput) {
@@ -321,6 +370,7 @@
                     notes: `Demo Date: ${date} | Email: ${email}`,
                     status: "Pending Verification",
                     paymentScreenshotUrl: downloadURL,
+                    screenshotUrl: downloadURL,
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
 

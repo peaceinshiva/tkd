@@ -64,8 +64,8 @@
                 <h1 class="font-heading font-black text-3xl sm:text-5xl text-slate-900">BRANCHES &amp; CONTACT</h1>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-                <!-- Branch 1 -->
+            <div id="fullBranchesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Fallback Branch 1 -->
                 <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                         <div>
@@ -83,7 +83,7 @@
                     </div>
                 </div>
 
-                <!-- Branch 2 -->
+                <!-- Fallback Branch 2 -->
                 <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                         <div>
@@ -185,7 +185,7 @@
                     program: 'General Enquiry',
                     batch: document.getElementById('batch').value,
                     notes: document.getElementById('messageNotes').value.trim(),
-                    status: 'New Enquiry',
+                    status: 'Pending Verification',
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 alert("Enquiry submitted successfully! Our team will contact you shortly.");
@@ -203,6 +203,67 @@
         if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
+
+        db.collection("Branches").orderBy("timestamp", "desc").onSnapshot(snapshot => {
+            const container = document.getElementById('fullBranchesContainer');
+            const select = document.getElementById('branch');
+            if (!container) return;
+
+            const defaultImg = "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80";
+
+            if (!snapshot || snapshot.empty) return;
+
+            let html = '';
+            let optionsHtml = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const phone = data.phone || '9740641645';
+                const cleanPhone = phone.replace(/[^0-9]/g, '');
+                const branchPhoto = data.imageUrl || defaultImg;
+
+                optionsHtml += `<option value="${data.branchName}">${data.branchName}</option>`;
+
+                html += `
+                    <div class="rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col group transform hover:-translate-y-1 transition-all duration-300">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="${branchPhoto}" alt="${data.branchName}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600/90 text-white text-[10px] font-extrabold uppercase tracking-widest backdrop-blur-md shadow-md">
+                                📍 ACADEMY LOCATION
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h2 class="font-heading font-black text-2xl text-slate-900 mb-2">${data.branchName || 'Academy Branch'}</h2>
+                                <p class="text-slate-600 text-sm leading-relaxed font-medium mb-3 flex items-start gap-2">
+                                    <span class="text-red-600 text-base">📍</span>
+                                    <span>${data.address || ''}</span>
+                                </p>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <a href="tel:${phone}" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-600 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-red-600/30 flex items-center gap-2 transform hover:scale-105 transition-all">
+                                    <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                                    <span>Call: ${phone}</span>
+                                </a>
+                                <a href="https://wa.me/${cleanPhone}?text=Hello%20Dominant%20Taekwondo,%20I%20want%20information%20about%20${encodeURIComponent(data.branchName)}" target="_blank" class="px-5 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-600/30 flex items-center gap-2 transform hover:scale-105 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-white text-lg"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                                ${data.locationLink ? `<a href="${data.locationLink}" target="_blank" class="px-5 py-3 rounded-full bg-gradient-to-r from-slate-900 to-blue-950 hover:from-slate-800 hover:to-slate-900 text-white font-black text-xs sm:text-sm tracking-wide border border-amber-400/50 shadow-lg flex items-center gap-2.5 transform hover:scale-105 transition-all">
+                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><path d="M12 2C9.8 2 7.8 2.9 6.4 4.4L12 11l5.6-6.6C16.2 2.9 14.2 2 12 2z" fill="#4285F4"/><path d="M12 11L6.4 4.4C5.5 5.7 5 7.3 5 9c0 5.25 7 13 7 13" fill="#34A853"/><path d="M12 11l5.6-6.6C16.2 2.9 14.2 2 12 2" fill="#FBBC05"/><circle cx="12" cy="9" r="2.5" fill="#FFFFFF"/></svg>
+                                    <span>Map</span>
+                                </a>` : ''}
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+            container.innerHTML = html;
+            if (select && optionsHtml) {
+                select.innerHTML = optionsHtml;
+            }
+        });
 
         db.collection("Settings").doc("DemoConfig").get().then(doc => {
             if (doc.exists && doc.data().demoFee !== undefined) {
